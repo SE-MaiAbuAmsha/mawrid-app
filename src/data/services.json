@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "name": "مخبز العائلات ",
+    "type": "مخابز",
+    "location": "شارع النصر",
+    "status": "available",
+    "lastUpdated": "2026-12-07T10:30:00Z"
+  },
+  {
+    "id": "2",
+    "name": "نقطة بيع مياه أبو جميزة",
+    "type": "مياه",
+    "location": "دوار الجامع الكبير",
+    "status": "limited",
+    "lastUpdated": "2026-12-07T09:15:00Z"
+  },
+  {
+    "id": "3",
+    "name": "صيدلية الشفاء المركزية",
+    "type": "صيدليات",
+    "location": "مقابل المستوصف",
+    "status": "available",
+    "lastUpdated": "2026-12-06T18:00:00Z"
+  },
+  {
+    "id": "4",
+    "name": "كشك شحن الأجهزة البطاقة",
+    "type": "شحن",
+    "location": "مدخل الحي الغربي",
+    "status": "unavailable",
+    "lastUpdated": "2026-12-07T08:00:00Z"
+  },
+  {
+    "id": "5",
+    "name": "برج تغطية إنترنت المجتمع",
+    "type": "إنترنت",
+    "location": "الساحة العامة",
+    "status": "unconfirmed",
+    "lastUpdated": "2026-12-06T12:00:00Z"
+  }
+]

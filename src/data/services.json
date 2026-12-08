@@ -1,11 +1,25 @@
 [
   {
     "id": "1",
-    "name": "مخبز العائلات ",
+    "name": "مخبز العائلات",
     "type": "مخابز",
     "location": "شارع النصر",
     "status": "available",
-    "lastUpdated": "2026-12-07T10:30:00Z"
+    "lastUpdated": "2026-12-07T10:30:00Z",
+    "reports": [
+      {
+        "id": "r1",
+        "status": "available",
+        "note": "الخبز متوفر بكميات ممتازة، ما في زحمة.",
+        "time": "منذ 5 دقائق"
+      },
+      {
+        "id": "r2",
+        "status": "limited",
+        "note": "الطابور طويل شوي بس الخبز موجود.",
+        "time": "منذ ساعتين"
+      }
+    ]
   },
   {
     "id": "2",
@@ -13,7 +27,15 @@
     "type": "مياه",
     "location": "دوار الجامع الكبير",
     "status": "limited",
-    "lastUpdated": "2026-12-07T09:15:00Z"
+    "lastUpdated": "2026-12-07T09:15:00Z",
+    "reports": [
+      {
+        "id": "r3",
+        "status": "limited",
+        "note": "الضخ ضعيف اليوم، يادوب تكفي تعبئة جالونين.",
+        "time": "منذ 30 دقيقة"
+      }
+    ]
   },
   {
     "id": "3",
@@ -21,7 +43,21 @@
     "type": "صيدليات",
     "location": "مقابل المستوصف",
     "status": "available",
-    "lastUpdated": "2026-12-06T18:00:00Z"
+    "lastUpdated": "2026-12-06T18:00:00Z",
+    "reports": [
+      {
+        "id": "r4",
+        "status": "unavailable",
+        "note": "أدوية الضغط غير متوفرة حالياً، المتوقع وصولها بكرة.",
+        "time": "منذ 4 ساعات"
+      },
+      {
+        "id": "r5",
+        "status": "available",
+        "note": "باقي الأدوية متوفرة، والموظفين متعاونين.",
+        "time": "منذ 3 ساعات"
+      }
+    ]
   },
   {
     "id": "4",
@@ -29,7 +65,8 @@
     "type": "شحن",
     "location": "مدخل الحي الغربي",
     "status": "unavailable",
-    "lastUpdated": "2026-12-07T08:00:00Z"
+    "lastUpdated": "2026-12-07T08:00:00Z",
+    "reports": []
   },
   {
     "id": "5",
@@ -37,6 +74,14 @@
     "type": "إنترنت",
     "location": "الساحة العامة",
     "status": "unconfirmed",
-    "lastUpdated": "2026-12-06T12:00:00Z"
+    "lastUpdated": "2026-12-06T12:00:00Z",
+    "reports": [
+      {
+        "id": "r6",
+        "status": "unconfirmed",
+        "note": "شبكة النت فصلت تماماً من ساعتين، مش عارفين السبب.",
+        "time": "منذ ساعتين"
+      }
+    ]
   }
 ]

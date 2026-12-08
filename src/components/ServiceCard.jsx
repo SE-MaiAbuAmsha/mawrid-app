@@ -1,9 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
 
-export default function ServiceCard({ name, type, location, status, timeAgo }) {
+export default function ServiceCard({
+  id,
+  name,
+  type,
+  location,
+  status,
+  timeAgo,
+}) {
   return (
-    <div className="bg-surface rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-shadow cursor-pointer flex flex-col gap-3">
+    <Link
+      to={`/service/${id}`}
+      className="block bg-surface rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-shadow cursor-pointer flex flex-col gap-3"
+    >
       {/* 1. الصف العلوي: الاسم والشارة */}
       <div className="flex items-start justify-between gap-4">
         <h3 className="font-bold text-text-main text-lg leading-tight">
@@ -25,6 +36,6 @@ export default function ServiceCard({ name, type, location, status, timeAgo }) {
       <div className="flex items-center justify-between mt-2 pt-3 border-t border-border">
         <span className="text-xs text-text-muted">آخر تحديث: {timeAgo}</span>
       </div>
-    </div>
+    </Link>
   );
 }

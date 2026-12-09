@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import ServiceDetails from "./pages/ServiceDetails";
+import AddReport from "./pages/AddReport";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
@@ -11,6 +12,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/service/:id" element={<ServiceDetails />} />
+        <Route path="/service/:id/add-report" element={<AddReport />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>,

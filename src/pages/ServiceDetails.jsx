@@ -40,6 +40,12 @@ export default function ServiceDetails() {
 
         <div className="bg-surface rounded-xl border border-border p-6 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-4 mb-4">
+            <Link
+              to={`/service/${service.id}/add-report`}
+              className="bg-brand-600 text-white px-4 py-2 rounded-lg mt-4 inline-block hover:bg-brand-700 transition"
+            >
+              + إضافة تقرير جديد
+            </Link>
             <h1 className="text-2xl font-bold text-text-main">
               {service.name}
             </h1>

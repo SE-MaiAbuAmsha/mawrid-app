@@ -2,12 +2,20 @@ import { useParams, Link } from "react-router-dom";
 import servicesData from "../data/services.json";
 import Navbar from "../components/Navbar";
 import StatusBadge from "../components/StatusBadge";
+import { useState, useEffect } from "react";
 
 export default function ServiceDetails() {
   const { id } = useParams();
 
-  const service = servicesData.find((s) => s.id === id);
+  const [services, setServices] = useState(servicesData);
+  const service = services.find((s) => s.id === id);
 
+  useEffect(() => {
+    const saved = localStorage.getItem("my_services");
+    if (saved) {
+      setServices(JSON.parse(saved));
+    }
+  }, []);
   if (!service) {
     return (
       <div className="min-h-screen bg-bg-main">

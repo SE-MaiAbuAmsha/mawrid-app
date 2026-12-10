@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import servicesData from "../data/services.json";
 import Navbar from "../components/Navbar";
-import StatusBadge from "../components/StatusBadge"; // ضيفيها عشان نعرض الشارة
+import StatusBadge from "../components/StatusBadge";
 
 export default function AddReport() {
   const { id } = useParams();
@@ -10,6 +10,7 @@ export default function AddReport() {
 
   const [selectedStatus, setSelectedStatus] = useState("");
   const [note, setNote] = useState("");
+  const navigate = useNavigate();
 
   if (!service) {
     return <div>الخدمة غير موجودة</div>;
@@ -17,9 +18,22 @@ export default function AddReport() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("الحالة المختارة:", selectedStatus);
-    console.log("الملاحظة:", note);
-    alert("تم إرسال التقرير (مؤقتاً)!");
+    const saved =
+      JSON.parse(localStorage.getItem("my_services")) || servicesData;
+    const newReport = {
+      id: Date.now().toString(),
+      status: selectedStatus,
+      note: note,
+      time: "منذ لحظات",
+    };
+    const updatedServices = saved.map((s) => {
+      if (s.id === id) {
+        return { ...s, reports: [...s.reports, newReport] };
+      }
+      return s;
+    });
+    localStorage.setItem("my_services", JSON.stringify(updatedServices));
+    navigate(`/service/${id}`);
   };
 
   const statuses = [

@@ -19,7 +19,6 @@ function App() {
     <div className="min-h-screen bg-bg-main">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 pb-10">
-        {/* تأكدي إن الـ Props دي مكتوبة بالظبط كده */}
         <Hero
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
@@ -27,7 +26,7 @@ function App() {
           setSelectedFilter={setSelectedFilter}
         />
 
-        <div className="flex flex-col gap-4 mt-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
           {filteredServices.map((service) => (
             <ServiceCard
               key={service.id}

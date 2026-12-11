@@ -3,6 +3,7 @@ import servicesData from "../data/services.json";
 import Navbar from "../components/Navbar";
 import StatusBadge from "../components/StatusBadge";
 import { useState, useEffect } from "react";
+import useTimeAgo from "../hooks/useTimeAgo";
 
 export default function ServiceDetails() {
   const { id } = useParams();
@@ -75,23 +76,27 @@ export default function ServiceDetails() {
 
             {service.reports?.length > 0 ? (
               <div className="flex flex-col gap-3">
-                {service.reports.map((report) => (
-                  <div
-                    key={report.id}
-                    className="bg-gray-50 border border-border rounded-lg p-4 flex flex-col gap-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <StatusBadge status={report.status} />
-                      <span className="text-xs text-text-muted">
-                        {report.time}
-                      </span>
-                    </div>
+                {service.reports.map((report) => {
+                  const timeAgo = useTimeAgo(report.lastUpdated);
 
-                    <p className="text-sm text-text-main leading-relaxed">
-                      {report.note}
-                    </p>
-                  </div>
-                ))}
+                  return (
+                    <div
+                      key={report.id}
+                      className="bg-gray-50 border border-border rounded-lg p-4 flex flex-col gap-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <StatusBadge status={report.status} />
+                        <span className="text-xs text-text-muted">
+                          {timeAgo}
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-text-main leading-relaxed">
+                        {report.note}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               <p className="text-text-muted text-sm bg-gray-50 p-4 rounded-lg border border-border">

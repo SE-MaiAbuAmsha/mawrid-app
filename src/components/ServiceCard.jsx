@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
+import useTimeAgo from "../hooks/useTimeAgo";
 
 export default function ServiceCard({
   id,
@@ -8,8 +9,10 @@ export default function ServiceCard({
   type,
   location,
   status,
-  timeAgo,
+  lastUpdated,
 }) {
+  const timeAgo = useTimeAgo(lastUpdated);
+
   return (
     <Link
       to={`/service/${id}`}
@@ -34,7 +37,7 @@ export default function ServiceCard({
 
       {/* 3. الصف السفلي: وقت التحديث */}
       <div className="flex items-center justify-between mt-2 pt-3 border-t border-border">
-        <span className="text-xs text-text-muted">آخر تحديث: {timeAgo}</span>
+      <span className="text-xs text-text-muted">آخر تحديث: {timeAgo}</span>
       </div>
     </Link>
   );

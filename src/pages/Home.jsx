@@ -35,7 +35,7 @@ function App() {
               type={service.type}
               location={service.location}
               status={service.status}
-              timeAgo="منذ قليل"
+              lastUpdated={service.lastUpdated}
             />
           ))}
         </div>

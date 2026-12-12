@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import StatusBadge from "../components/StatusBadge";
 import { useState, useEffect } from "react";
 import useTimeAgo from "../hooks/useTimeAgo";
+import { isReportStale } from "../utils/timeLogic";
 
 export default function ServiceDetails() {
   const { id } = useParams();
@@ -17,6 +18,7 @@ export default function ServiceDetails() {
       setServices(JSON.parse(saved));
     }
   }, []);
+
   if (!service) {
     return (
       <div className="min-h-screen bg-bg-main">
@@ -48,19 +50,26 @@ export default function ServiceDetails() {
         </Link>
 
         <div className="bg-surface rounded-xl border border-border p-6 shadow-sm">
-          <div className="flex items-center justify-between border-b border-border pb-4 mb-4">
-            <Link
-              to={`/service/${service.id}/add-report`}
-              className="bg-brand-600 text-white px-4 py-2 rounded-lg mt-4 inline-block hover:bg-brand-700 transition"
-            >
-              + إضافة تقرير جديد
-            </Link>
-            <h1 className="text-2xl font-bold text-text-main">
-              {service.name}
-            </h1>
-            <StatusBadge status={service.status} />
+          {/* 1. الهيدر: الاسم والشارة وزر الإضافة */}
+          <div className="flex flex-col border-b border-border pb-4 mb-4 gap-4">
+            <div className="flex items-center justify-between">
+              <h1 className="text-2xl font-bold text-text-main">
+                {service.name}
+              </h1>
+              <StatusBadge status={service.status} />
+            </div>
+
+            <div>
+              <Link
+                to={`/service/${service.id}/add-report`}
+                className="bg-brand-600 text-white px-4 py-2 rounded-lg inline-block hover:bg-brand-700 transition"
+              >
+                + إضافة تقرير جديد
+              </Link>
+            </div>
           </div>
 
+          {/* 2. النوع والموقع */}
           <div className="flex gap-2 text-text-muted">
             <span className="bg-gray-100 px-2 py-0.5 rounded text-gray-600">
               {service.type}
@@ -68,7 +77,8 @@ export default function ServiceDetails() {
             <span>•</span>
             <span>{service.location}</span>
           </div>
-          {/* قسم التقارير */}
+
+          {/* 3. قسم التقارير (هنا مكانه الصح) */}
           <div className="mt-6">
             <h3 className="font-bold text-text-main mb-4 text-lg">
               آخر التقارير
@@ -79,13 +89,18 @@ export default function ServiceDetails() {
                 {service.reports.map((report) => {
                   const timeAgo = useTimeAgo(report.lastUpdated);
 
+                  // هنا نطبق منطق التقادم
+                  const displayStatus = isReportStale(report.lastUpdated)
+                    ? "unconfirmed"
+                    : report.status;
+
                   return (
                     <div
                       key={report.id}
                       className="bg-gray-50 border border-border rounded-lg p-4 flex flex-col gap-2"
                     >
                       <div className="flex items-center justify-between">
-                        <StatusBadge status={report.status} />
+                        <StatusBadge status={displayStatus} />
                         <span className="text-xs text-text-muted">
                           {timeAgo}
                         </span>

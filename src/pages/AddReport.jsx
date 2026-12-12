@@ -24,11 +24,11 @@ export default function AddReport() {
       id: Date.now().toString(),
       status: selectedStatus,
       note: note,
-      time: "منذ لحظات",
+      lastUpdated: new Date().toISOString(),
     };
     const updatedServices = saved.map((s) => {
       if (s.id === id) {
-        return { ...s, reports: [...s.reports, newReport] };
+        return { ...s, reports: [newReport, ...s.reports] };
       }
       return s;
     });

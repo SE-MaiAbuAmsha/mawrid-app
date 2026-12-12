@@ -4,6 +4,7 @@ export default function SearchBar({
   selectedFilter,
   setSelectedFilter,
 }) {
+  const filters = ["الكل", "مياه", "نقطة شحن", "مخابز", "صيدليات", "إنترنت"];
   return (
     <div className="flex flex-col gap-4 w-full mt-4">
       <div className="relative">
@@ -17,54 +18,20 @@ export default function SearchBar({
       </div>
 
       <ul className="flex flex-wrap gap-2">
-        <li>
-          <button
-            onClick={() => setSelectedFilter("الكل")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "الكل" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            الكل
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => setSelectedFilter("مياه")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "مياه" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            مياه
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => setSelectedFilter("مخابز")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "مخابز" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            مخابز
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => setSelectedFilter("صيدليات")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "صيدليات" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            صيدليات
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => setSelectedFilter("نقاط شحن")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "نقاط شحن" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            نقاط شحن
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => setSelectedFilter("انترنت")}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium ${selectedFilter === "انترنت" ? "bg-brand-600 text-white" : "bg-surface border border-border text-text-muted hover:bg-gray-50"}`}
-          >
-            انترنت
-          </button>
-        </li>
+        {filters.map((filter) => (
+          <li key={filter}>
+            <button
+              onClick={() => setSelectedFilter(filter)}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                selectedFilter === filter
+                  ? "bg-brand-600 text-white"
+                  : "bg-surface border border-border text-text-muted hover:bg-gray-50"
+              }`}
+            >
+              {filter}
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   );

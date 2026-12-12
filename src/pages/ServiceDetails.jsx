@@ -50,7 +50,6 @@ export default function ServiceDetails() {
         </Link>
 
         <div className="bg-surface rounded-xl border border-border p-6 shadow-sm">
-          {/* 1. الهيدر: الاسم والشارة وزر الإضافة */}
           <div className="flex flex-col border-b border-border pb-4 mb-4 gap-4">
             <div className="flex items-center justify-between">
               <h1 className="text-2xl font-bold text-text-main">
@@ -69,7 +68,6 @@ export default function ServiceDetails() {
             </div>
           </div>
 
-          {/* 2. النوع والموقع */}
           <div className="flex gap-2 text-text-muted">
             <span className="bg-gray-100 px-2 py-0.5 rounded text-gray-600">
               {service.type}
@@ -78,7 +76,6 @@ export default function ServiceDetails() {
             <span>{service.location}</span>
           </div>
 
-          {/* 3. قسم التقارير (هنا مكانه الصح) */}
           <div className="mt-6">
             <h3 className="font-bold text-text-main mb-4 text-lg">
               آخر التقارير
@@ -89,7 +86,6 @@ export default function ServiceDetails() {
                 {service.reports.map((report) => {
                   const timeAgo = useTimeAgo(report.lastUpdated);
 
-                  // هنا نطبق منطق التقادم
                   const displayStatus = isReportStale(report.lastUpdated)
                     ? "unconfirmed"
                     : report.status;

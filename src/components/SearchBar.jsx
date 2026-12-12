@@ -4,7 +4,7 @@ export default function SearchBar({
   selectedFilter,
   setSelectedFilter,
 }) {
-  const filters = ["الكل", "مياه", "نقطة شحن", "مخابز", "صيدليات", "إنترنت"];
+  const filters = ["الكل", "مياه", "شحن", "مخابز", "صيدليات", "إنترنت"];
   return (
     <div className="flex flex-col gap-4 w-full mt-4">
       <div className="relative">

@@ -1,80 +1,173 @@
 [
   {
     "id": "1",
-    "name": "مخبز العائلات",
+    "name": "مخبز بلدنا",
     "type": "مخابز",
-    "location": "شارع النصر",
+    "location": "وسط البلد",
     "status": "available",
-    "lastUpdated": "2026-12-11T17:10:00Z",
+    "lastUpdated": "2026-12-15T14:00:00Z",
     "reports": [
       {
         "id": "r1",
         "status": "available",
         "note": "الخبز متوفر بكميات ممتازة، ما في زحمة.",
-        "lastUpdated": "2026-12-11T17:12:00Z"
-      },
-      {
-        "id": "r2",
-        "status": "limited",
-        "note": "الطابور طويل شوي بس الخبز موجود.",
-        "lastUpdated": "2026-12-11T14:15:00Z"
+        "lastUpdated": "2026-12-15T14:00:00Z"
       }
     ]
   },
   {
     "id": "2",
-    "name": "نقطة بيع مياه أبو جميزة",
+    "name": "نقطة توزيع مياه العذبة",
     "type": "مياه",
-    "location": "دوار الجامع الكبير",
+    "location": "شارع صلاح الدين" ,
     "status": "limited",
-    "lastUpdated": "2026-12-11T16:45:00Z",
+    "lastUpdated": "2026-12-15T13:00:00Z",
     "reports": [
       {
-        "id": "r3",
+        "id": "r2",
         "status": "limited",
-        "note": "الضخ ضعيف اليوم، يادوب تكفي تعبئة جالونين.",
-        "lastUpdated": "2026-12-11T16:00:00Z"
+        "note": "الضخ ضعيف اليوم، يادوب تكفي تعبئة خزان.",
+        "lastUpdated": "2026-12-15T12:30:00Z"
       }
     ]
   },
   {
     "id": "3",
-    "name": "صيدلية الشفاء المركزية",
+    "name": "صيدلية الرحمة",
     "type": "صيدليات",
-    "location": "مقابل المستوصف",
+    "location": "شارع المستشفى ",
     "status": "available",
-    "lastUpdated": "2026-12-11T15:30:00Z",
-    "reports": [
-      {
-        "id": "r4",
-        "status": "unavailable",
-        "note": "أدوية الضغط غير متوفرة حالياً.",
-        "lastUpdated": "2026-12-10T18:00:00Z"
-      },
-      {
-        "id": "r5",
-        "status": "available",
-        "note": "باقي الأدوية متوفرة والموظفين متعاونين.",
-        "lastUpdated": "2026-12-11T11:00:00Z"
-      }
-    ]
+    "lastUpdated": "2026-12-15T11:00:00Z",
+    "reports": []
   },
   {
     "id": "4",
-    "name": " نقطة شحن الأجهزة",
+    "name": "نقطة شحن البيت",
     "type": "شحن",
-    "location": "مدخل الحي الغربي",
+    "location": "شارع المدارس — غرب البلد",
     "status": "unavailable",
-    "lastUpdated": "2026-12-11T09:00:00Z",
+    "lastUpdated": "2026-12-15T09:00:00Z",
     "reports": []
   },
   {
     "id": "5",
-    "name": "برج تغطية إنترنت ",
+    "name": " نقطة إنترنت فاست سبيد",
     "type": "إنترنت",
-    "location": "الساحة العامة",
+    "location": "حي الزيتون — قرب المسجد",
     "status": "unconfirmed",
-    "lastUpdated": "2026-12-09T12:00:00Z",
+    "lastUpdated": "2026-12-14T12:00:00Z",
     "reports": []
+  },
+  {
+    "id": "6",
+    "name": "مخبز الأمل",
+    "type": "مخابز",
+    "location": "  قرب البلدية",
+    "status": "limited",
+    "lastUpdated": "2026-12-15T12:00:00Z",
+    "reports": [
+      {
+        "id": "r7",
+        "status": "limited",
+        "note": "الخبز بيخلص بسرعة، يفضل الحضور بدري.",
+        "lastUpdated": "2026-12-15T11:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "name": "محطة تحلية مياه البلد",
+    "type": "مياه",
+    "location": "شارع القرمان ",
+    "status": "available",
+    "lastUpdated": "2026-12-15T14:00:00Z",
+    "reports": [
+      {
+        "id": "r8",
+        "status": "available",
+        "note": "المياه نظيفة والطابور قصير، تعبئة سريعة.",
+        "lastUpdated": "2026-12-15T13:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "name": "صيدلية النور",
+    "type": "صيدليات",
+    "location": "شارع الشهداء ",
+    "status": "limited",
+    "lastUpdated": "2026-12-15T10:00:00Z",
+    "reports": [
+      {
+        "id": "r9",
+        "status": "limited",
+        "note": "أدوية البرد متوفرة بس بكميات محدودة.",
+        "lastUpdated": "2026-12-15T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "name": "نقطة شحن الشمال",
+    "type": "شحن",
+    "location": "شارع صلاح الدين — المدخل الغربي",
+    "status": "available",
+    "lastUpdated": "2026-12-15T13:30:00Z",
+    "reports": [
+      {
+        "id": "r10",
+        "status": "available",
+        "note": "الشحن متوفر، والكهرباء شغالة بشكل مستمر.",
+        "lastUpdated": "2026-12-15T13:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "name": "شبكة إنترنت الأمل",
+    "type": "إنترنت",
+    "location": "حي الزيتون — قرب المدرسة",
+    "status": "available",
+    "lastUpdated": "2026-12-15T11:30:00Z",
+    "reports": [
+      {
+        "id": "r11",
+        "status": "available",
+        "note": "النت شغال بشكل ممتاز وسريع.",
+        "lastUpdated": "2026-12-15T11:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "name": "مخبز البركة",
+    "type": "مخابز",
+    "location": "حي الزيتون — قرب المسجد",
+    "status": "unavailable",
+    "lastUpdated": "2026-12-15T08:00:00Z",
+    "reports": [
+      {
+        "id": "r12",
+        "status": "unavailable",
+        "note": "الفرن واقف اليوم، المتوقع التشغيل بكرة الصبح.",
+        "lastUpdated": "2026-12-15T07:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "name": "نقطة مياه الرحمة",
+    "type": "مياه",
+    "location": "شارع المدارس — غرب البلد",
+    "status": "unconfirmed",
+    "lastUpdated": "2026-12-14T15:00:00Z",
+    "reports": [
+      {
+        "id": "r13",
+        "status": "unconfirmed",
+        "note": "آخر تقرير من أمس، ما في حد أكد الوضع اليوم.",
+        "lastUpdated": "2026-12-14T14:00:00Z"
+      }
+    ]
   }
 ]

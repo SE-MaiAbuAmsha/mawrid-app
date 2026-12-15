@@ -28,7 +28,12 @@ export default function AddReport() {
     };
     const updatedServices = saved.map((s) => {
       if (s.id === id) {
-        return { ...s, reports: [newReport, ...s.reports] };
+        return {
+          ...s,
+          status: selectedStatus,
+          lastUpdated: new Date().toISOString(),
+          reports: [newReport, ...s.reports],
+        };
       }
       return s;
     });

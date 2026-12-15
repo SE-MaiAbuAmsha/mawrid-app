@@ -6,6 +6,7 @@ import servicesData from "../data/services.json";
 import { useState, useEffect } from "react";
 
 function Home() {
+  const [services, setServices] = useState(servicesData);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("الكل");
   const [isLoading, setIsLoading] = useState(true);
@@ -17,7 +18,14 @@ function Home() {
     return () => clearTimeout(timer);
   }, []);
 
-  const filteredServices = servicesData.filter((service) => {
+  useEffect(() => {
+    const saved = localStorage.getItem("my_services");
+    if (saved) {
+      setServices(JSON.parse(saved));
+    }
+  }, []);
+
+  const filteredServices = services.filter((service) => {
     const matchesSearch = service.name.includes(searchTerm);
     const matchesFilter =
       selectedFilter === "الكل" || service.type === selectedFilter;

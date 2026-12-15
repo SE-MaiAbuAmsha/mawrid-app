@@ -11,7 +11,7 @@ export default function Navbar() {
               مَورد
             </h1>
             <p className="text-sm text-text-muted leading-tight">
-              حي الرمال — القطاع الرابع
+              شمال غزة — بيت حانون
             </p>
           </div>
         </div>

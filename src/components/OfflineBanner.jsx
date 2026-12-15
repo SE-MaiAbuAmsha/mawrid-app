@@ -3,7 +3,6 @@ import useOnlineStatus from "../hooks/useOnlineStatus";
 export default function OfflineBanner() {
   const isOnline = useOnlineStatus();
 
-  // إذا كان النت شغال، ما نعرض أي شي (null)
   if (isOnline) return null;
 
   return (

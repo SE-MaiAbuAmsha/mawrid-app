@@ -18,6 +18,10 @@ export default function AddReport() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!selectedStatus) {
+      alert("الرجاء اختيار حالة الخدمة أولاً");
+      return;
+    }
     const saved =
       JSON.parse(localStorage.getItem("my_services")) || servicesData;
     const newReport = {
@@ -101,7 +105,12 @@ export default function AddReport() {
             <div className="flex items-center gap-4 mt-2">
               <button
                 type="submit"
-                className="bg-brand-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors flex-1"
+                disabled={!selectedStatus}
+                className={`px-6 py-2.5 rounded-lg font-medium transition-colors flex-1 ${
+                  !selectedStatus
+                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                    : "bg-brand-600 text-white hover:bg-brand-700"
+                }`}
               >
                 إرسال التقرير
               </button>

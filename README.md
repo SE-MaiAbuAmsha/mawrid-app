@@ -65,9 +65,16 @@
 
 ## لقطات من التطبيق
 
-![الصفحة الرئيسية](./screenshots/home.png)
-![صفحة التفاصيل](./screenshots/reportDetails.png)
-![إضافة تقرير](./screenshots/addReport.png)
+<div align="center">
+  <img src="./screenshots/home.png" alt="الصفحة الرئيسية" width="600" />
+  <p>الصفحة الرئيسية — عرض الخدمات مع البحث والفلترة</p>
+  
+  <img src="./screenshots/reportDetails.png" alt="صفحة تفاصيل الخدمة" width="600" />
+  <p>صفحة التفاصيل — عرض التقارير وحالة الخدمة</p>
+  
+  <img src="./screenshots/addReport.png" alt="نموذج إضافة تقرير" width="600" />
+  <p>نموذج إضافة تقرير جديد</p>
+</div>
 
 ---
 
